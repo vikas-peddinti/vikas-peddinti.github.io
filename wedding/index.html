@@ -210,6 +210,9 @@
   .kicker { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
   h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 2.6rem; line-height: 1.2; color: var(--accent); margin: 2px 0 14px; }
 
+  .message p { max-width: 34ch; margin: 0 auto 14px; font-size: 1.28rem; line-height: 1.7; }
+  .message-sig { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--accent); margin-top: 4px; }
+
   .timeline { list-style: none; text-align: left; position: relative; margin: 8px 0 0; padding-left: 0; }
   .event { display: flex; gap: 16px; padding: 12px 0; }
   .event + .event { border-top: 1px dashed var(--glass-border); }
@@ -298,7 +301,14 @@
     <a class="scroll-hint reveal" href="#details" style="--d:1s">Details<span aria-hidden="true">↓</span></a>
   </header>
 
-  <section class="panel glass reveal" id="details" aria-labelledby="h-events">
+  <section class="panel glass reveal" id="details" aria-labelledby="h-message">
+    <p class="kicker" id="messageKicker"></p>
+    <h2 id="h-message"></h2>
+    <div class="message" id="message"></div>
+    <p class="message-sig" id="messageSig"></p>
+  </section>
+
+  <section class="panel glass reveal" aria-labelledby="h-events">
     <p class="kicker">The schedule</p>
     <h2 id="h-events">Celebrations</h2>
     <ul class="timeline" id="events"></ul>
@@ -340,9 +350,9 @@
 const CONFIG = {
   name1: "Vikas Peddinti",
   name2: "Pooja Reddi",
-  eyebrow: "Together with their families",
-  blessing: "With the blessings of the Almighty",
-  lead: "request the pleasure of your company at the celebration of their wedding",
+  eyebrow: "Wedding Invitation",
+  blessing: "With the blessings of the Almighty and our elders",
+  lead: "together with their families, joyfully invite you to celebrate their wedding",
   parents: "",                        // optional, e.g. "Son of Mr. & Mrs. X · Daughter of Mr. & Mrs. Y"
 
   // Main ceremony start, local time at the venue. Format: YYYY-MM-DDTHH:MM
@@ -364,7 +374,15 @@ const CONFIG = {
   rsvpPhone: "",                      // WhatsApp number, country code, digits only (leave "" to use email)
   rsvpEmail: "",                      // used if rsvpPhone is empty
 
-  footerMessage: "We can't wait to celebrate with you.",
+  // Personal note from the couple (first person). One string per paragraph; [] hides the section.
+  messageKicker: "A note from us",
+  messageTitle: "Join Our Celebration",
+  message: [
+    "Two families, one beautiful beginning. With the grace of the Almighty and the love of our elders, we are about to start the most special chapter of our lives.",
+    "Your presence and blessings will mean the world to us. We would be truly honoured to have you with us as we say “I do” and begin our journey together."
+  ],
+
+  footerMessage: "With love and gratitude, we look forward to celebrating this day with you.",
   signature: "Vikas & Pooja"
 };
 /* ===================================================================== */
@@ -391,6 +409,14 @@ set("dateBig", start.toLocaleDateString("en-GB", { day: "numeric", month: "long"
 set("dateSub", CONFIG.timeConfirmed
   ? `${weekday} · ${start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} ${CONFIG.timeZoneLabel}`
   : `${weekday} · Time to be confirmed`);
+
+if (CONFIG.message && CONFIG.message.length) {
+  set("messageKicker", CONFIG.messageKicker); set("h-message", CONFIG.messageTitle);
+  CONFIG.message.forEach(t => { const p = document.createElement("p"); p.textContent = t; $("message").append(p); });
+  set("messageSig", `— ${CONFIG.signature}`);
+} else {
+  $("details").hidden = true;
+}
 
 CONFIG.events.forEach(e => {
   const li = document.createElement("li"); li.className = "event";
