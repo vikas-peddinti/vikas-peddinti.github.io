@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're Invited – Wedding Invitation</title>
+<meta property="og:title" content="You're invited to our wedding 💍">
+<meta property="og:description" content="Join us as we celebrate our wedding day.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #fffaf2;
+    --ink: #3b2a2a;
+    --muted: #7a6560;
+    --gold: #b8893b;
+    --gold-soft: #e8d3a3;
+    --rose: #a8475b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, #fde8e4 0, transparent 45%),
+      radial-gradient(circle at 85% 90%, #f7e6c4 0, transparent 45%),
+      var(--cream);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 14px 48px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: #fffdf9;
+    border: 1px solid var(--gold-soft);
+    outline: 1px solid var(--gold-soft);
+    outline-offset: -12px;
+    border-radius: 6px;
+    box-shadow: 0 18px 50px rgba(120, 80, 40, .18);
+    padding: 56px 34px 44px;
+    text-align: center;
+    animation: rise .9s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } html { scroll-behavior: auto; } }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .72rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .blessing { margin-top: 10px; font-style: italic; font-size: 1.15rem; color: var(--muted); }
+
+  .names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 12vw, 4.6rem);
+    line-height: 1.05;
+    color: var(--rose);
+    margin: 26px 0 6px;
+  }
+  .amp { display: block; font-size: .55em; color: var(--gold); margin: -2px 0; }
+
+  .divider { margin: 22px auto; width: 150px; color: var(--gold); }
+
+  .lead { font-size: 1.25rem; line-height: 1.55; max-width: 380px; margin: 0 auto; }
+  .parents { margin-top: 10px; font-size: 1.05rem; color: var(--muted); font-style: italic; }
+
+  .date-block { margin: 30px 0 8px; }
+  .date-big { font-size: 2rem; font-weight: 600; letter-spacing: .06em; }
+  .date-sub { font-family: 'Montserrat', sans-serif; font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+  .countdown { display: flex; justify-content: center; gap: 12px; margin: 26px 0 8px; }
+  .cd-box { min-width: 66px; padding: 10px 6px; border: 1px solid var(--gold-soft); border-radius: 4px; background: #fff; }
+  .cd-num { font-size: 1.8rem; font-weight: 600; color: var(--rose); }
+  .cd-lbl { font-family: 'Montserrat', sans-serif; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .cd-done { font-size: 1.4rem; color: var(--rose); font-style: italic; }
+
+  h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 2.2rem; color: var(--gold); margin-bottom: 8px; }
+  section { margin-top: 34px; }
+  .event { margin: 14px 0; }
+  .event-name { font-weight: 600; font-size: 1.25rem; }
+  .event-meta { color: var(--muted); font-size: 1.05rem; }
+
+  .venue-name { font-size: 1.3rem; font-weight: 600; }
+  .venue-addr { color: var(--muted); margin-top: 4px; white-space: pre-line; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+  .btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .74rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    background: transparent;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--rose); color: #fff; outline: none; }
+  .btn.primary { background: var(--rose); color: #fff; }
+  .btn.primary:hover, .btn.primary:focus-visible { background: #8a3648; }
+
+  .note { margin-top: 12px; font-size: 1.05rem; color: var(--muted); font-style: italic; }
+  .footer { margin-top: 40px; font-size: 1.1rem; color: var(--muted); }
+  .footer .sig { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--rose); display: block; margin-top: 6px; }
+</style>
+</head>
+
+<body>
+<main class="card">
+
+  <p class="eyebrow" id="eyebrow">Together with their families</p>
+  <p class="blessing" id="blessing">With the blessings of the Almighty</p>
+
+  <h1 class="names" aria-label="Couple names">
+    <span id="name1">Priya</span>
+    <span class="amp">&amp;</span>
+    <span id="name2">Arjun</span>
+  </h1>
+
+  <svg class="divider" viewBox="0 0 150 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+    <path d="M0 10h55M95 10h55"/>
+    <path d="M75 3c4 4 4 10 0 14-4-4-4-10 0-14z" fill="currentColor"/>
+    <circle cx="62" cy="10" r="2" fill="currentColor"/><circle cx="88" cy="10" r="2" fill="currentColor"/>
+  </svg>
+
+  <p class="lead" id="lead">request the pleasure of your company at the celebration of their wedding</p>
+  <p class="parents" id="parents"></p>
+
+  <div class="date-block">
+    <div class="date-big" id="dateBig"></div>
+    <div class="date-sub" id="dateSub"></div>
+  </div>
+
+  <div class="countdown" id="countdown" role="timer" aria-live="off"></div>
+
+  <section aria-labelledby="h-events">
+    <h2 id="h-events">Celebrations</h2>
+    <div id="events"></div>
+  </section>
+
+  <section aria-labelledby="h-venue">
+    <h2 id="h-venue">Venue</h2>
+    <div class="venue-name" id="venueName"></div>
+    <div class="venue-addr" id="venueAddr"></div>
+    <div class="btns">
+      <a class="btn" id="mapBtn" target="_blank" rel="noopener noreferrer">View map</a>
+      <button class="btn" id="calBtn" type="button">Add to calendar</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rsvp">
+    <h2 id="h-rsvp">RSVP</h2>
+    <p class="note" id="rsvpNote"></p>
+    <div class="btns">
+      <a class="btn primary" id="rsvpYes" target="_blank" rel="noopener noreferrer">Joyfully accept</a>
+      <a class="btn" id="rsvpNo" target="_blank" rel="noopener noreferrer">Regretfully decline</a>
+    </div>
+  </section>
+
+  <p class="footer">
+    <span id="footerMsg">We can't wait to celebrate with you.</span>
+    <span class="sig" id="sig"></span>
+  </p>
+</main>
+
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK ONLY – everything on the card is driven from here.
+   ===================================================================== */
+const CONFIG = {
+  name1: "Priya",
+  name2: "Arjun",
+  eyebrow: "Together with their families",
+  blessing: "With the blessings of the Almighty",
+  lead: "request the pleasure of your company at the celebration of their wedding",
+  parents: "Daughter of Mr. & Mrs. Sharma · Son of Mr. & Mrs. Reddy",
+
+  // Main ceremony start, local time at the venue. Format: YYYY-MM-DDTHH:MM
+  dateTime: "2027-02-14T11:00",
+  durationHours: 4,
+  timeZoneLabel: "IST",              // display only
+
+  events: [
+    { name: "Mehendi & Sangeet", when: "Sat, 13 Feb 2027 · 6:00 PM", where: "Garden Lawn" },
+    { name: "Wedding Ceremony",  when: "Sun, 14 Feb 2027 · 11:00 AM", where: "Grand Hall" },
+    { name: "Reception & Dinner", when: "Sun, 14 Feb 2027 · 7:30 PM", where: "Grand Hall" }
+  ],
+
+  venueName: "The Grand Palace",
+  venueAddress: "123 Wedding Street\nHyderabad, Telangana 500001",
+  // Paste a Google Maps share link here (optional – falls back to a search on the address)
+  mapUrl: "",
+
+  rsvpNote: "Kindly respond by 31 January 2027",
+  rsvpPhone: "919999999999",          // WhatsApp number, country code, digits only (leave "" to use email)
+  rsvpEmail: "",                      // used if rsvpPhone is empty
+
+  signature: "Priya & Arjun"
+};
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const set = (id, v) => { $(id).textContent = v; };   // textContent only – never innerHTML
+
+set("name1", CONFIG.name1); set("name2", CONFIG.name2);
+set("eyebrow", CONFIG.eyebrow); set("blessing", CONFIG.blessing);
+set("lead", CONFIG.lead); set("parents", CONFIG.parents);
+set("venueName", CONFIG.venueName); set("venueAddr", CONFIG.venueAddress);
+set("rsvpNote", CONFIG.rsvpNote); set("sig", CONFIG.signature);
+document.title = `${CONFIG.name1} & ${CONFIG.name2} – Wedding Invitation`;
+
+/* Date display */
+const start = new Date(CONFIG.dateTime);
+set("dateBig", start.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
+set("dateSub", `${start.toLocaleDateString("en-GB", { weekday: "long" })} · ${
+  start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} ${CONFIG.timeZoneLabel}`);
+
+/* Events */
+CONFIG.events.forEach(e => {
+  const d = document.createElement("div"); d.className = "event";
+  const n = document.createElement("div"); n.className = "event-name"; n.textContent = e.name;
+  const m = document.createElement("div"); m.className = "event-meta"; m.textContent = `${e.when} · ${e.where}`;
+  d.append(n, m); $("events").append(d);
+});
+
+/* Map link */
+$("mapBtn").href = CONFIG.mapUrl ||
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent(`${CONFIG.venueName} ${CONFIG.venueAddress.replace(/\n/g, " ")}`);
+
+/* RSVP links */
+const couple = `${CONFIG.name1} & ${CONFIG.name2}`;
+function rsvpHref(answer) {
+  const text = `${answer} the wedding of ${couple}. Name: ____  Guests: ____`;
+  if (CONFIG.rsvpPhone) return `https://wa.me/${encodeURIComponent(CONFIG.rsvpPhone)}?text=${encodeURIComponent(text)}`;
+  if (CONFIG.rsvpEmail) return `mailto:${CONFIG.rsvpEmail}?subject=${encodeURIComponent("RSVP – " + couple)}&body=${encodeURIComponent(text)}`;
+  return "#";
+}
+$("rsvpYes").href = rsvpHref("Happy to attend");
+$("rsvpNo").href  = rsvpHref("Sorry, I can't attend");
+if (!CONFIG.rsvpPhone && !CONFIG.rsvpEmail) $("rsvpYes").closest("section").hidden = true;
+
+/* Countdown */
+function tick() {
+  const box = $("countdown");
+  const ms = start - Date.now();
+  box.replaceChildren();
+  if (ms <= 0) {
+    const s = document.createElement("div"); s.className = "cd-done";
+    s.textContent = "The celebration has begun 🎉"; box.append(s); return;
+  }
+  const s = Math.floor(ms / 1000);
+  [["Days", Math.floor(s / 86400)], ["Hours", Math.floor(s % 86400 / 3600)],
+   ["Mins", Math.floor(s % 3600 / 60)], ["Secs", s % 60]].forEach(([l, v]) => {
+    const b = document.createElement("div"); b.className = "cd-box";
+    const n = document.createElement("div"); n.className = "cd-num"; n.textContent = String(v).padStart(2, "0");
+    const t = document.createElement("div"); t.className = "cd-lbl"; t.textContent = l;
+    b.append(n, t); box.append(b);
+  });
+}
+tick(); setInterval(tick, 1000);
+
+/* Add to calendar (.ics download) */
+$("calBtn").addEventListener("click", () => {
+  const fmt = d => {
+    const p = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  };
+  const end = new Date(start.getTime() + CONFIG.durationHours * 3600e3);
+  const esc = s => s.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN", "BEGIN:VEVENT",
+    `UID:${Date.now()}@wedding-invite`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+    `SUMMARY:${esc("Wedding of " + couple)}`,
+    `LOCATION:${esc(CONFIG.venueName + ", " + CONFIG.venueAddress.replace(/\n/g, ", "))}`,
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "wedding.ics"; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
