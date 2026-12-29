@@ -101,10 +101,14 @@
 
   /* ---------- Animated background ---------- */
   .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
-  .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(70px); opacity: .55; animation: drift 22s ease-in-out infinite alternate; }
+  .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(70px); opacity: .8; animation: drift 12s ease-in-out infinite alternate; }
   .b1 { background: var(--blob-1); top: -20vmax; left: -15vmax; }
-  .b2 { background: var(--blob-2); bottom: -25vmax; right: -20vmax; animation-duration: 28s; animation-delay: -6s; }
-  .b3 { background: var(--blob-3); top: 35%; left: 40%; width: 40vmax; height: 40vmax; opacity: .35; animation-duration: 34s; animation-delay: -12s; }
+  .b2 { background: var(--blob-2); bottom: -25vmax; right: -20vmax; animation-duration: 15s; animation-delay: -6s; }
+  .b3 { background: var(--blob-3); top: 35%; left: 40%; width: 40vmax; height: 40vmax; opacity: .6; animation-duration: 18s; animation-delay: -12s; }
+  .b4 { background: var(--blob-2); top: 55%; left: -20vmax; width: 45vmax; height: 45vmax; opacity: .55; animation-duration: 14s; animation-delay: -3s; }
+  @property --ag { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .aurora { position: absolute; inset: -30%; background: conic-gradient(from var(--ag), #ff8fb1, #ffd37a, #b79bff, #7fd6ff, #ff8fb1); filter: blur(90px); opacity: .3; animation: aspin 20s linear infinite; }
+  @keyframes aspin { to { --ag: 360deg; } }
   @keyframes drift {
     0%   { transform: translate(0, 0) scale(1); }
     50%  { transform: translate(8vmax, 6vmax) scale(1.12); }
@@ -130,6 +134,15 @@
     position: fixed; top: 14px; bottom: 14px; left: max(14px, calc(50% - 376px)); right: max(14px, calc(50% - 376px)); z-index: 20; pointer-events: none;
     border: 1px solid color-mix(in srgb, var(--gold-glow) 70%, transparent); border-radius: 4px;
   }
+  @property --fa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .frame::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 5px; padding: 2px; pointer-events: none;
+    background: conic-gradient(from var(--fa), transparent 0 78%, var(--gold-glow) 90%, #fff 96%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: fspin 7s linear infinite; filter: drop-shadow(0 0 4px var(--gold-glow));
+  }
+  @keyframes fspin { to { --fa: 360deg; } }
   .corner { position: absolute; width: 26px; height: 26px; color: var(--gold-glow); opacity: .85; }
   .c-tl { top: -3px; left: -3px; }
   .c-tr { top: -3px; right: -3px; transform: scaleX(-1); }
@@ -159,7 +172,8 @@
   /* the whole card is one sheet of paper; the gold line (.frame) hugs its text */
   main {
     position: relative; isolation: isolate; width: calc(100% - 12px); max-width: 780px; margin: 6px auto; padding: 0 24px 40px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, color-mix(in srgb, var(--paper) 94%, #fff), var(--paper) 45%, color-mix(in srgb, var(--paper) 94%, #000));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, color-mix(in srgb, var(--paper) 84%, transparent), color-mix(in srgb, var(--paper) 80%, transparent) 45%, color-mix(in srgb, var(--paper) 86%, transparent));
+    -webkit-backdrop-filter: blur(10px) saturate(130%); backdrop-filter: blur(10px) saturate(130%);
     border-radius: 6px; box-shadow: 0 2px 3px rgba(40, 20, 20, .25), 0 24px 60px rgba(0, 0, 0, .35);
   }
   section, footer { margin-top: 28px; }
@@ -175,7 +189,7 @@
       radial-gradient(circle at 85% 45%, rgba(255, 210, 120, .45), transparent 45%),
       radial-gradient(circle at 30% 85%, rgba(190, 160, 255, .45), transparent 45%);
     background-size: 160% 160%; opacity: var(--tint-o, .4);
-    animation: tint 16s ease-in-out infinite alternate;
+    animation: tint 9s ease-in-out infinite alternate;
   }
   @keyframes tint {
     0%   { background-position: 0% 0%;     filter: hue-rotate(-45deg); }
@@ -183,8 +197,8 @@
     100% { background-position: 30% 100%;  filter: hue-rotate(55deg); }
   }
   [data-theme="dark"] main { --tint-o: .3; }
-  .bg { animation: bgshift 20s ease-in-out infinite alternate; }
-  @keyframes bgshift { from { filter: hue-rotate(-50deg); } to { filter: hue-rotate(60deg); } }
+  .bg { animation: bgshift 10s ease-in-out infinite alternate; }
+  @keyframes bgshift { from { filter: hue-rotate(-70deg) saturate(1.1); } 50% { filter: hue-rotate(20deg) saturate(1.5); } to { filter: hue-rotate(90deg) saturate(1.2); } }
 
   .glass {
     background: color-mix(in srgb, var(--paper) 55%, transparent);
@@ -381,7 +395,7 @@
 
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><i class="aurora"></i></div>
 <div class="floaters" id="floaters" aria-hidden="true"></div>
 
 <div class="frame" aria-hidden="true">
@@ -741,6 +755,45 @@ if (!reduceMotion) {
       ).onfinish = () => s.remove();
     }
   });
+}
+
+
+/* ---------- Welcome confetti + cursor sparkles ---------- */
+if (!reduceMotion) {
+  const burst = (n) => {
+    const colors = ["#ff8fab", "#f0c869", "#b79bff", "#7fd6ff", "#ffd1dc", "#ffffff"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      const w = 5 + Math.random() * 7;
+      c.setAttribute("aria-hidden", "true");
+      c.style.cssText = `position:fixed;top:-14px;left:${Math.random() * 100}vw;width:${w}px;height:${w * (Math.random() < .5 ? 1 : 2)}px;background:${colors[i % colors.length]};border-radius:${Math.random() < .4 ? "50%" : "2px"};pointer-events:none;z-index:60;opacity:.95;`;
+      document.body.append(c);
+      const dx = (Math.random() - .5) * 160, rot = (Math.random() - .5) * 900;
+      c.animate(
+        [{ transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+         { transform: `translate(${dx}px, ${innerHeight + 30}px) rotate(${rot}deg)`, opacity: .85 }],
+        { duration: 2600 + Math.random() * 2400, delay: Math.random() * 900, easing: "cubic-bezier(.3,.4,.5,1)", fill: "forwards" }
+      ).onfinish = () => c.remove();
+    }
+  };
+  setTimeout(() => burst(70), 500);
+  if (matchMedia("(pointer: fine)").matches) {
+    let last = 0;
+    addEventListener("pointermove", e => {
+      const now = performance.now();
+      if (now - last < 55) return;
+      last = now;
+      const s = document.createElement("i");
+      s.textContent = "✦"; s.setAttribute("aria-hidden", "true");
+      s.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-style:normal;font-size:${8 + Math.random() * 10}px;color:var(--gold-glow);pointer-events:none;z-index:55;text-shadow:0 0 8px var(--gold-glow);`;
+      document.body.append(s);
+      s.animate(
+        [{ transform: "translate(-50%,-50%) scale(1)", opacity: .9 },
+         { transform: `translate(calc(-50% + ${(Math.random() - .5) * 30}px), calc(-50% + 26px)) scale(.2) rotate(120deg)`, opacity: 0 }],
+        { duration: 700, easing: "ease-out" }
+      ).onfinish = () => s.remove();
+    }, { passive: true });
+  }
 }
 
 /* ---------- Share ---------- */
