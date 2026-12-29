@@ -504,13 +504,13 @@ const CONFIG = {
   parents: "",                        // optional, e.g. "Son of Mr. & Mrs. X · Daughter of Mr. & Mrs. Y"
 
   // Main ceremony start, local time at the venue. Format: YYYY-MM-DDTHH:MM
-  dateTime: "2027-02-22T11:00",     // TODO: time is still a placeholder – confirm with user
+  dateTime: "2027-02-22T23:00",     // 22 Feb 2027, 11:00 PM
   durationHours: 4,
-  timeConfirmed: false,              // false → card says "Time to be confirmed"; set true once dateTime is real
+  timeConfirmed: true,               // true → shows the time and enables Add to calendar
   timeZoneLabel: "IST",              // display only
 
   events: [
-    { icon: "💒", name: "Wedding Ceremony", when: "Mon, 22 Feb 2027 · Time to be confirmed", where: "" }   // icon is optional (default ✦)
+    { icon: "💒", name: "Wedding Ceremony", when: "Mon, 22 Feb 2027 · 11:00 PM IST", where: "" }   // icon is optional (default ✦)
   ],
 
   venueName: "",                      // TODO: real venue name still needed (hidden while empty)
