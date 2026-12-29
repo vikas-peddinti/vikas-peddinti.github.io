@@ -51,6 +51,9 @@
     --blob-2: #ffd9a0;
     --blob-3: #d9c2ff;
     --heart: #e0607e;
+    --paper: #fffaf3;
+    --flap-a: #ffffff;
+    --flap-b: #f1d9c9;
     --badge-bg: linear-gradient(135deg, #b23a58, #86263f);
     --badge-text: #ffffff;
     color-scheme: light;
@@ -72,6 +75,9 @@
     --blob-2: #5b3a12;
     --blob-3: #35216b;
     --heart: #ff8fab;
+    --paper: #2b1a31;
+    --flap-a: #5a3a64;
+    --flap-b: #3b2444;
     --badge-bg: linear-gradient(135deg, #ff8fab, #ffc2d1);
     --badge-text: #2a0f18;
     color-scheme: dark;
@@ -121,24 +127,23 @@
 
   /* Wedding-card frame: double gold border + corner flourishes, fixed while content scrolls */
   .frame {
-    position: fixed; inset: 10px; z-index: 20; pointer-events: none;
-    border: 2px solid var(--gold-glow); border-radius: 10px;
-    box-shadow: 0 0 22px color-mix(in srgb, var(--gold-glow) 35%, transparent), inset 0 0 22px color-mix(in srgb, var(--gold-glow) 14%, transparent);
+    position: fixed; inset: 7px; z-index: 20; pointer-events: none;
+    border: 1.5px solid var(--gold-glow); border-radius: 8px;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--gold-glow) 28%, transparent);
   }
-  .frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold-glow); border-radius: 6px; opacity: .75; }
-  .frame::after  { content: ""; position: absolute; inset: 11px; border: 1px dotted var(--gold-glow); border-radius: 4px; opacity: .45; }
-  .corner { position: absolute; width: 56px; height: 56px; color: var(--gold-glow); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold-glow) 55%, transparent)); }
-  .c-tl { top: -4px; left: -4px; }
-  .c-tr { top: -4px; right: -4px; transform: scaleX(-1); }
-  .c-bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
-  .c-br { bottom: -4px; right: -4px; transform: scale(-1, -1); }
+  .frame::before { content: ""; position: absolute; inset: 3px; border: 1px solid var(--gold-glow); border-radius: 5px; opacity: .45; }
+  .corner { position: absolute; width: 40px; height: 40px; color: var(--gold-glow); }
+  .c-tl { top: -3px; left: -3px; }
+  .c-tr { top: -3px; right: -3px; transform: scaleX(-1); }
+  .c-bl { bottom: -3px; left: -3px; transform: scaleY(-1); }
+  .c-br { bottom: -3px; right: -3px; transform: scale(-1, -1); }
 
   .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 30; transform-origin: 0 50%; transform: scaleX(0);
     background: linear-gradient(90deg, var(--accent), var(--gold-glow)); }
 
   /* ---------- Theme toggle ---------- */
   .theme-toggle {
-    position: fixed; top: calc(max(0px, env(safe-area-inset-top)) + 64px); right: 20px; z-index: 40;
+    position: fixed; top: calc(max(0px, env(safe-area-inset-top)) + 50px); right: 16px; z-index: 40;
     width: 44px; height: 44px; border-radius: 50%;
     border: 1px solid var(--glass-border); background: var(--glass);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -153,7 +158,7 @@
   [data-theme="dark"] .theme-toggle .moon { display: block; }
 
   /* ---------- Layout ---------- */
-  main { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 30px 56px; }
+  main { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 20px 40px; }
   section, footer { margin-top: 28px; }
 
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -206,16 +211,37 @@
   .orn span { font-size: .95rem; animation: beat 2.4s ease-in-out infinite; }
   @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .photo-wrap { touch-action: pan-y; }
   .ring {
     --a: 0deg;
-    padding: 5px; width: min(78vw, 340px);
-    border-radius: 999px 999px 26px 26px;
-    background: conic-gradient(from var(--a), var(--gold-glow), var(--accent), #fff3, var(--accent-2), var(--gold-glow));
+    position: relative;
+    padding: 10px; width: min(80vw, 350px);
+    border-radius: 999px 999px 30px 30px;
+    background: conic-gradient(from var(--a), #f6d98b, #b8862b, var(--accent), #fff1c9, var(--accent-2), #b8862b, #f6d98b);
     box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow);
     animation: spin 9s linear infinite;
   }
   @keyframes spin { to { --a: 360deg; } }
-  .ring img { display: block; width: 100%; height: auto; border-radius: 999px 999px 21px 21px; background: var(--bg-a); }
+  /* pearl-bead border */
+  .ring::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; border: 4px dotted rgba(255, 255, 255, .95); pointer-events: none; z-index: 2; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .25)); }
+  .mat { position: relative; padding: 5px; background: var(--paper); border-radius: 999px 999px 22px 22px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-glow) 70%, transparent); }
+  .pic-clip { position: relative; overflow: hidden; border-radius: 999px 999px 17px 17px; aspect-ratio: 900 / 822; background: var(--bg-a); }
+  .pic-move { position: absolute; inset: -6%; transition: transform .25s ease-out; transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px)); }
+  .pic-move img { display: block; width: 100%; height: 100%; object-fit: cover; animation: kenburns 16s ease-in-out infinite alternate; }
+  @keyframes kenburns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.09) translate(-2.5%, -2%); } }
+
+  .shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .6) 50%, transparent 62%); transform: translateX(-130%); animation: sweep 6s ease-in-out 1.5s infinite; }
+  @keyframes sweep { 0% { transform: translateX(-130%); } 35%, 100% { transform: translateX(130%); } }
+  .glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .42), transparent 52%); }
+  .photo-wrap.active .glare { opacity: 1; }
+  .pheart { position: absolute; bottom: -8%; color: #ff7d9d; text-shadow: 0 0 8px rgba(255, 255, 255, .8); pointer-events: none; opacity: 0; animation: inrise 6s ease-in infinite; }
+  .ph1 { left: 10%; font-size: 16px; }
+  .ph2 { left: 36%; font-size: 11px; animation-delay: -3s; }
+  .ph3 { left: 62%; font-size: 14px; animation-delay: -1.5s; }
+  .ph4 { left: 84%; font-size: 18px; animation-delay: -4.5s; }
+  @keyframes inrise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .95; } 100% { transform: translateY(-260px) scale(1.1) rotate(16deg); opacity: 0; } }
+
+  .crown { position: absolute; top: -30px; left: 50%; width: 104px; transform: translateX(-50%); z-index: 3; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .25)); }
 
   .names { margin-top: 26px; font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.12; font-size: clamp(2.7rem, 12vw, 4.6rem); }
   .names .n {
@@ -284,6 +310,30 @@
   .note { color: var(--muted); font-style: italic; }
 
   footer { text-align: center; padding: 10px 0 24px; }
+
+  /* Folded-paper ending: dog-eared bottom-right corner + peacock-feather pen */
+  .paper-wrap { position: relative; filter: drop-shadow(0 14px 20px rgba(60, 20, 40, .22)); }
+  .paper {
+    position: relative; padding: 38px 22px 64px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 92%, #fff) 0%, var(--paper) 40%, color-mix(in srgb, var(--paper) 94%, #000) 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%);
+    border-radius: 6px 6px 0 6px;
+  }
+  .paper::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-glow), transparent); }
+  .fold {
+    position: absolute; right: 0; bottom: 0; width: 48px; height: 48px;
+    background: linear-gradient(to bottom right, var(--flap-a), var(--flap-b) 50%, transparent 50%);
+    filter: drop-shadow(-3px -3px 4px rgba(0, 0, 0, .28));
+  }
+  .underline { display: block; width: min(230px, 70%); height: 26px; margin: -6px auto 14px; color: var(--accent); overflow: visible; }
+  .underline path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s ease .5s; }
+  footer.in .underline path { stroke-dashoffset: 0; }
+  .feather {
+    position: absolute; right: 36px; top: 40px; width: 50px; height: 142px; z-index: 2; pointer-events: none;
+    transform-origin: 50% 100%; transform: rotate(18deg);
+    animation: write 4.5s ease-in-out infinite; filter: drop-shadow(2px 4px 4px rgba(0,0,0,.25));
+  }
+  @keyframes write { 0%,100% { transform: rotate(16deg) translate(0,0); } 50% { transform: rotate(22deg) translate(-4px,2px); } }
   .footer-msg { color: var(--muted); font-size: 1.2rem; }
   .sig { display: block; font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--accent); line-height: 1.3; margin: 2px 0 8px; }
   .made { margin-top: 22px; font-family: 'Inter', sans-serif; font-size: .7rem; letter-spacing: .12em; color: var(--muted); }
@@ -334,9 +384,34 @@
       <i class="spark s1" aria-hidden="true">✦</i><i class="spark s2" aria-hidden="true">✦</i>
       <i class="spark s3" aria-hidden="true">✦</i><i class="spark s4" aria-hidden="true">✦</i>
       <div class="ring" id="ring">
-        <img src="couple.jpg" width="900" height="822" fetchpriority="high"
-             alt="Illustrated portrait of Vikas and Pooja, smiling, surrounded by small hearts">
+        <div class="mat">
+          <div class="pic-clip">
+            <div class="pic-move">
+              <img src="couple.jpg" width="900" height="822" fetchpriority="high"
+                   alt="Illustrated portrait of Vikas and Pooja, smiling, surrounded by small hearts">
+            </div>
+            <i class="shine" aria-hidden="true"></i><i class="glare" aria-hidden="true"></i>
+            <span class="pheart ph1" aria-hidden="true">♥</span><span class="pheart ph2" aria-hidden="true">♥</span>
+            <span class="pheart ph3" aria-hidden="true">♥</span><span class="pheart ph4" aria-hidden="true">♥</span>
+          </div>
+        </div>
       </div>
+      <svg class="crown" viewBox="0 0 120 60" aria-hidden="true">
+        <defs><linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2d1"/><stop offset="1" stop-color="#e0607e"/></linearGradient></defs>
+        <path d="M60 40C40 46 20 40 4 26c22-2 42 2 56 14z" fill="#3f9d6b"/>
+        <path d="M60 40C80 46 100 40 116 26c-22-2-42 2-56 14z" fill="#3f9d6b"/>
+        <path d="M60 40C48 48 34 50 22 46c12-6 26-8 38-6z" fill="#2c7d52" opacity=".85"/>
+        <path d="M60 40C72 48 86 50 98 46c-12-6-26-8-38-6z" fill="#2c7d52" opacity=".85"/>
+        <g fill="url(#petal)" stroke="#fff" stroke-opacity=".6" stroke-width=".8">
+          <ellipse cx="60" cy="17" rx="8" ry="13"/>
+          <ellipse cx="60" cy="17" rx="8" ry="13" transform="rotate(72 60 30)"/>
+          <ellipse cx="60" cy="17" rx="8" ry="13" transform="rotate(144 60 30)"/>
+          <ellipse cx="60" cy="17" rx="8" ry="13" transform="rotate(216 60 30)"/>
+          <ellipse cx="60" cy="17" rx="8" ry="13" transform="rotate(288 60 30)"/>
+        </g>
+        <circle cx="60" cy="30" r="6" fill="#f6d98b" stroke="#b8862b" stroke-width="1"/>
+        <circle cx="60" cy="30" r="2.2" fill="#b8862b"/>
+      </svg>
       <div class="badge" aria-hidden="true"><small>Save the date</small><strong id="badgeDay"></strong><span id="badgeMon"></span></div>
     </div>
 
@@ -395,10 +470,35 @@
   </section>
 
   <footer class="reveal">
-    <p class="footer-msg" id="footerMsg"></p>
-    <span class="sig" id="sig"></span>
-    <button class="btn" id="shareBtn" type="button">Share this invitation</button>
-    <p class="made" aria-hidden="true">Made with ♥</p>
+    <div class="paper-wrap">
+      <div class="paper">
+        <p class="footer-msg" id="footerMsg"></p>
+        <span class="sig" id="sig"></span>
+        <svg class="underline" viewBox="0 0 240 26" aria-hidden="true"><path pathLength="1" d="M6 18C40 4 70 26 112 14S190 6 234 16"/></svg>
+        <button class="btn" id="shareBtn" type="button">Share this invitation</button>
+        <p class="made" aria-hidden="true">Made with ♥</p>
+        <span class="fold" aria-hidden="true"></span>
+      </div>
+      <!-- Peacock feather used as a pen -->
+      <svg class="feather" viewBox="0 0 60 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="pfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a70"/><stop offset=".55" stop-color="#2aa876"/><stop offset="1" stop-color="#0f6b6f"/></linearGradient>
+          <radialGradient id="pfe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0a2f6b"/><stop offset=".55" stop-color="#1281a0"/><stop offset="1" stop-color="#2fb39a"/></radialGradient>
+        </defs>
+        <path d="M30 8C6 26 2 74 30 120C58 74 54 26 30 8Z" fill="url(#pfv)"/>
+        <g stroke="#a8ecc0" stroke-width=".8" stroke-linecap="round" opacity=".85">
+          <path d="M30 30L12 24M30 44L8 40M30 58L6 56M30 72L8 76M30 86L13 94M30 100L17 109"/>
+          <path d="M30 30L48 24M30 44L52 40M30 58L54 56M30 72L52 76M30 86L47 94M30 100L43 109"/>
+        </g>
+        <path d="M30 168C29 130 31 60 30 12" stroke="#8a6a2f" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g stroke="#3b9a7a" stroke-width=".9" stroke-linecap="round" opacity=".8"><path d="M30 126L21 134M30 136L39 144M30 146L22 152"/></g>
+        <ellipse cx="30" cy="52" rx="15" ry="21" fill="#d9a441"/>
+        <ellipse cx="30" cy="52" rx="12" ry="17" fill="url(#pfe)"/>
+        <ellipse cx="30" cy="52" rx="7.5" ry="11" fill="#0b3d8c"/>
+        <ellipse cx="30" cy="50" rx="3.6" ry="6" fill="#16b8a6"/>
+        <path d="M28.4 156L30 170L31.6 156Z" fill="#2b2b2b"/>
+      </svg>
+    </div>
   </footer>
 </main>
 
@@ -585,13 +685,29 @@ set("badgeMon", start.toLocaleDateString("en-GB", { month: "short", year: "numer
 /* ---------- Photo: 3D tilt (mouse) + heart burst (tap/click) ---------- */
 const photoWrap = $("photoWrap"), ring = $("ring");
 if (!reduceMotion) {
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    photoWrap.addEventListener("pointermove", e => {
-      const r = ring.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      ring.style.transform = `rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 14).toFixed(1)}deg)`;
-    });
-    photoWrap.addEventListener("pointerleave", () => { ring.style.transform = ""; });
+  const setTilt = (x, y, deg) => {            // x, y in [-.5, .5]
+    ring.style.transform = `rotateY(${(x * deg).toFixed(1)}deg) rotateX(${(-y * deg).toFixed(1)}deg)`;
+    photoWrap.style.setProperty("--px", (x * 2).toFixed(2));
+    photoWrap.style.setProperty("--py", (y * 2).toFixed(2));
+  };
+  // Mouse hover or finger drag: tilt the frame, slide the picture inside it (parallax) and follow with a shine
+  photoWrap.addEventListener("pointermove", e => {
+    const r = ring.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    setTilt(x, y, 18);
+    photoWrap.style.setProperty("--mx", ((x + .5) * 100).toFixed(0) + "%");
+    photoWrap.style.setProperty("--my", ((y + .5) * 100).toFixed(0) + "%");
+    photoWrap.classList.add("active");
+  });
+  const resetTilt = () => { ring.style.transform = ""; photoWrap.classList.remove("active"); setTilt(0, 0, 0); };
+  ["pointerleave", "pointerup", "pointercancel"].forEach(ev => photoWrap.addEventListener(ev, resetTilt));
+  // Phones that expose motion sensors without a permission prompt (e.g. Android): tilt the phone to move the picture
+  if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+    addEventListener("deviceorientation", ev => {
+      if (ev.gamma == null || ev.beta == null || photoWrap.classList.contains("active")) return;
+      const clamp = v => Math.max(-.5, Math.min(.5, v));
+      setTilt(clamp(ev.gamma / 60), clamp((ev.beta - 45) / 60), 14);
+    }, { passive: true });
   }
   photoWrap.addEventListener("click", e => {
     const glyphs = ["💖", "💕", "✨", "💍", "🌸", "💗"];
