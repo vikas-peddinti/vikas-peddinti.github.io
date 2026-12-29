@@ -22,7 +22,7 @@
       try { t = localStorage.getItem("wedding-theme"); } catch (e) { t = null; }
     }
     if (t !== "dark" && t !== "light") {
-      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      t = "dark"; // dark is the default look
     }
     document.documentElement.setAttribute("data-theme", t);
   })();
@@ -127,12 +127,10 @@
 
   /* Wedding-card frame: double gold border + corner flourishes, fixed while content scrolls */
   .frame {
-    position: fixed; inset: 7px; z-index: 20; pointer-events: none;
-    border: 1.5px solid var(--gold-glow); border-radius: 8px;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--gold-glow) 28%, transparent);
+    position: fixed; inset: 5px; z-index: 20; pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--gold-glow) 70%, transparent); border-radius: 4px;
   }
-  .frame::before { content: ""; position: absolute; inset: 3px; border: 1px solid var(--gold-glow); border-radius: 5px; opacity: .45; }
-  .corner { position: absolute; width: 40px; height: 40px; color: var(--gold-glow); }
+  .corner { position: absolute; width: 26px; height: 26px; color: var(--gold-glow); opacity: .85; }
   .c-tl { top: -3px; left: -3px; }
   .c-tr { top: -3px; right: -3px; transform: scaleX(-1); }
   .c-bl { bottom: -3px; left: -3px; transform: scaleY(-1); }
