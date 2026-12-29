@@ -180,34 +180,33 @@
    EDIT THIS BLOCK ONLY – everything on the card is driven from here.
    ===================================================================== */
 const CONFIG = {
-  name1: "Priya",
-  name2: "Arjun",
+  name1: "Vikas Peddinti",
+  name2: "Pooja Reddi",
   eyebrow: "Together with their families",
   blessing: "With the blessings of the Almighty",
   lead: "request the pleasure of your company at the celebration of their wedding",
-  parents: "Daughter of Mr. & Mrs. Sharma · Son of Mr. & Mrs. Reddy",
+  parents: "",                        // optional, e.g. "Son of Mr. & Mrs. X · Daughter of Mr. & Mrs. Y"
 
   // Main ceremony start, local time at the venue. Format: YYYY-MM-DDTHH:MM
-  dateTime: "2027-02-14T11:00",
+  dateTime: "2027-02-22T11:00",     // TODO: time is still a placeholder – confirm with user
   durationHours: 4,
+  timeConfirmed: false,              // false → card says "Time to be confirmed"; set true once dateTime is real
   timeZoneLabel: "IST",              // display only
 
   events: [
-    { name: "Mehendi & Sangeet", when: "Sat, 13 Feb 2027 · 6:00 PM", where: "Garden Lawn" },
-    { name: "Wedding Ceremony",  when: "Sun, 14 Feb 2027 · 11:00 AM", where: "Grand Hall" },
-    { name: "Reception & Dinner", when: "Sun, 14 Feb 2027 · 7:30 PM", where: "Grand Hall" }
+    { name: "Wedding Ceremony",  when: "Mon, 22 Feb 2027 · Time to be confirmed", where: "See venue below" }
   ],
 
-  venueName: "The Grand Palace",
-  venueAddress: "123 Wedding Street\nHyderabad, Telangana 500001",
+  venueName: "Venue",
+  venueAddress: "Tap “View map” below for directions",
   // Paste a Google Maps share link here (optional – falls back to a search on the address)
-  mapUrl: "",
+  mapUrl: "https://maps.google.com/maps?rlz=1C5GCCM_en&sca_esv=dc0b6bd97f9fcae4&mstk=AUtExfBFVV-4t4N9dotgkiRp771HjMY747lGRac_kO9rIsSyUjhzppTXzcckFett_j4KCEY_FLjsViJumJFMxx6dnGb-21W7iisOXTOSX0CIpdgueEV8sYmtRqL9YDktyAgqkWwhjwqA_56hGAyqGgOByPgsQiYL1T2K1YHUNejLRe40blfKk86n_iTEy46P-25wQkJq&hl=en&pvq=Cg0vZy8xMW45eDh4NXNkEhwQARoHCOsPEAEYCiAAKAEwAjgKkAEBoAEAqAEBSk1zaG93IG1lIGFsbCB0aGUgd2VkZGluZyBoYWxscyBsb2NhdGVkIGluIG5hcnNpcHVyYW0gIHZpbGxhZ2UgbWFuYXlhbSBkaXN0cmljdIABAZABAQ&fvr=1&vet=10CAAQoqAOahcKEwiggvrt7fiYAxUAAAAAHQAAAAAQBQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a3b770053afee57:0x74db6225642b8c69",
 
   rsvpNote: "Kindly respond by 31 January 2027",
-  rsvpPhone: "919999999999",          // WhatsApp number, country code, digits only (leave "" to use email)
+  rsvpPhone: "",                      // WhatsApp number, country code, digits only (leave "" to use email)
   rsvpEmail: "",                      // used if rsvpPhone is empty
 
-  signature: "Priya & Arjun"
+  signature: "Vikas & Pooja"
 };
 /* ===================================================================== */
 
@@ -224,8 +223,10 @@ document.title = `${CONFIG.name1} & ${CONFIG.name2} – Wedding Invitation`;
 /* Date display */
 const start = new Date(CONFIG.dateTime);
 set("dateBig", start.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
-set("dateSub", `${start.toLocaleDateString("en-GB", { weekday: "long" })} · ${
-  start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} ${CONFIG.timeZoneLabel}`);
+set("dateSub", CONFIG.timeConfirmed
+  ? `${start.toLocaleDateString("en-GB", { weekday: "long" })} · ${
+      start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} ${CONFIG.timeZoneLabel}`
+  : `${start.toLocaleDateString("en-GB", { weekday: "long" })} · Time to be confirmed`);
 
 /* Events */
 CONFIG.events.forEach(e => {
@@ -272,7 +273,8 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* Add to calendar (.ics download) */
+/* Add to calendar (.ics download) – only offered once the real start time is set */
+$("calBtn").hidden = !CONFIG.timeConfirmed;
 $("calBtn").addEventListener("click", () => {
   const fmt = d => {
     const p = n => String(n).padStart(2, "0");
